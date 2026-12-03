@@ -1,20 +1,20 @@
-import js from "@eslint/js";
-import globals from "globals";
+import js from '@eslint/js';
+import globals from 'globals';
 
 export default [
     {
-        ignores: ["node_modules/**"],
+        ignores: ['node_modules/**'],
     },
     {
-        files: ["**/*.js"],
+        files: ['**/*.js'],
         languageOptions: {
-            ecmaVersion: "latest",
-            sourceType: "script",
+            ecmaVersion: 'latest',
+            sourceType: 'module',
             globals: globals.browser,
         },
         ...js.configs.recommended,
         rules: {
-            "no-unused-vars": "warn",
+            'no-unused-vars': 'warn',
         },
     },
 ];
