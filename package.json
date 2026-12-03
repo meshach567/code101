@@ -1,22 +1,49 @@
 {
-  "name": "code101",
-  "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
-  "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon classwork.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/meshach567/code101.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/meshach567/code101/issues"
-  },
-  "homepage": "https://github.com/meshach567/code101#readme"
+    "name": "code101",
+    "version": "1.0.0",
+    "description": "",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "nodemon classwork.js",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepare": "husky",
+        "husky:init": "npx husky init",
+        "husky:setup": "npx lint-staged",
+        "commit:msg": "npx --no -- commitlint --edit \"$1\""
+    },
+    "lint-staged": {
+        "**/*.js": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "**/*.{html,css,json,md}": [
+            "prettier --write"
+        ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/meshach567/code101.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "bugs": {
+        "url": "https://github.com/meshach567/code101/issues"
+    },
+    "homepage": "https://github.com/meshach567/code101#readme",
+    "devDependencies": {
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "globals": "^17.15.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.3",
+        "prettier": "^3.10.1"
+    }
 }
